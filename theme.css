@@ -1,0 +1,115 @@
+/* ==========================================================
+   Thème « Lumière » — RCHID SALAH EDDINE Architecte
+   Enduit de chaux, terre brune, terracotta.
+   Chargé après styles.css sur toutes les pages.
+   ========================================================== */
+
+@font-face{font-family:"EB Garamond";src:url("/assets/fonts/eb-garamond-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url("/assets/fonts/eb-garamond-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url("/assets/fonts/eb-garamond-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url("/assets/fonts/eb-garamond-latin-500-italic.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url("/assets/fonts/host-grotesk-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url("/assets/fonts/host-grotesk-latin-500-normal.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#efe8dd;--ink:#2b231d;--muted:#7d6b5d;--line:#cdbfa9;--gold:#b5532f;--dark:#2b231d;
+  --plaster:#efe8dd;--plaster-2:#e6dccd;--earth:#2b231d;--earth-2:#221b16;
+  --terracotta:#b5532f;--terracotta-light:#e3b79c;--sand:#cdbfa9;--paper:#fbf8f3;
+  --serif:"EB Garamond",Garamond,"Times New Roman",serif;
+  --sans:"Host Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+
+/* ---------- Typographie (latin ; l'arabe garde sa police) ---------- */
+html:not([dir="rtl"]) body{font-family:var(--sans)}
+html:not([dir="rtl"]) :is(h1,h2,h3,.section h2,.hero h1,blockquote,.modalContent h3,.featuredCard h3,.projectOverlay h3){
+  font-family:var(--serif)!important;font-weight:400!important;letter-spacing:-.01em!important
+}
+html:not([dir="rtl"]) .hero h1{font-size:clamp(52px,7.4vw,104px)!important;line-height:.98!important}
+html:not([dir="rtl"]) .hero h1 em,html:not([dir="rtl"]) h2 em{font-family:var(--serif)!important;font-style:normal}
+html:not([dir="rtl"]) .section h2{line-height:1.04!important}
+html:not([dir="rtl"]) :is(.serviceGrid h3,.agencyValues h3,.processGrid h3,.missionStep h3){font-size:24px!important}
+body{background:var(--plaster);color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:var(--terracotta);color:var(--paper)}
+
+/* Petites capitales espacées : labels, catégories */
+.sectionLabel,.eyebrow,.featuredCat,.projectOverlay small,.missionNum,.serviceGrid span{letter-spacing:.16em!important}
+.sectionLabel{color:var(--terracotta)!important}
+.dark .sectionLabel,.missionSection .sectionLabel,.dark .eyebrow{color:var(--terracotta-light)!important}
+
+/* ---------- Barre de navigation ---------- */
+.topbar{background:linear-gradient(to bottom,rgba(34,27,22,.62),rgba(34,27,22,0))!important;border-bottom:1px solid rgba(239,232,221,.14)}
+nav a{letter-spacing:.06em}
+
+/* ---------- Héros : photographie d'un projet réel ---------- */
+.hero.heroDraft.heroKasbah{background:var(--earth-2)!important}
+.hero.heroKasbah .heroDrawing{display:none!important}
+.hero.heroKasbah .heroImage{display:block}
+.hero.heroKasbah .heroOverlay{
+  background:linear-gradient(90deg,rgba(34,27,22,.78) 0%,rgba(34,27,22,.5) 40%,rgba(34,27,22,.05) 72%),linear-gradient(to top,rgba(34,27,22,.55),transparent 40%)!important
+}
+html[dir="rtl"] .hero.heroKasbah .heroOverlay{
+  background:linear-gradient(270deg,rgba(34,27,22,.78) 0%,rgba(34,27,22,.5) 40%,rgba(34,27,22,.05) 72%),linear-gradient(to top,rgba(34,27,22,.55),transparent 40%)!important
+}
+/* Coupe oblique au bas du héros : l'ombre portée */
+.hero.heroKasbah{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 7vw))}
+.hero.heroKasbah .heroContent{padding-bottom:4vw}
+.hero.heroKasbah .heroCaption{bottom:calc(28px + 1vw)}
+.hero .eyebrow{color:var(--terracotta-light)!important}
+@media(max-width:800px){
+  .hero.heroKasbah{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 10vw))}
+  .hero.heroKasbah .heroOverlay{background:linear-gradient(to top,rgba(34,27,22,.88) 0%,rgba(34,27,22,.55) 55%,rgba(34,27,22,.2) 100%)!important}
+  .hero.heroKasbah .heroCaption{display:none}
+}
+
+/* ---------- Boutons : angles nets, terracotta pour l'action ---------- */
+.btn{border-radius:0!important;letter-spacing:.06em!important;transition:background .2s,color .2s,border-color .2s}
+.btn.primary{background:var(--terracotta)!important;color:var(--paper)!important;border-color:var(--terracotta)!important}
+.btn.primary:hover{background:#9c4527!important;border-color:#9c4527!important}
+.btn.ghost{color:var(--paper)!important;border-color:rgba(251,248,243,.75)!important}
+.btn.ghost:hover{background:var(--paper)!important;color:var(--earth)!important}
+.contactCard .btn,.missionNote .btn{background:var(--terracotta)!important;color:var(--paper)!important;border-color:var(--terracotta)!important}
+.textLink{border-bottom-color:var(--terracotta)!important}
+.floatingWhatsApp{background:var(--earth)!important;border-color:rgba(239,232,221,.2)!important}
+
+/* ---------- Cartes de projets ---------- */
+.featuredCard,.contactCard{background:var(--paper)!important}
+.featuredCard{border:1px solid transparent;transition:border-color .2s}
+.featuredCard:hover{border-color:var(--sand)}
+.featuredCat{color:var(--terracotta)!important}
+.project,.featuredMedia{background:var(--plaster-2)!important}
+.filters button{border-radius:0}
+.filters button.active{background:var(--earth)!important;border-color:var(--earth)!important;color:var(--paper)!important}
+
+/* ---------- Sections claires / sombres ---------- */
+.architectSection{background:var(--plaster-2)!important}
+.agencyValues article,.processGrid article{background:var(--plaster)!important}
+.dark,.missionSection{background:var(--earth)!important}
+.serviceGrid{background:rgba(239,232,221,.14)!important}
+.serviceGrid article{background:var(--earth)!important}
+.serviceGrid span,.missionNum{color:var(--terracotta-light)!important}
+.serviceGrid p{color:#c9b9a8!important}
+
+/* Citation */
+.quoteBand{background:var(--terracotta)!important}
+.quoteBand blockquote{color:var(--paper)!important;font-style:normal!important;font-size:clamp(26px,3vw,40px)!important;line-height:1.3!important}
+
+/* Contact & pied de page */
+.contactCard{border-color:var(--sand)!important}
+footer{background:var(--earth-2)!important;color:#b8a796!important}
+
+/* Modale */
+.modalCard{background:var(--paper)!important}
+.modalThumbs{background:var(--plaster)!important}
+
+/* Grille des services : filets fins au lieu des barres pleines */
+.serviceGrid{background:none!important;gap:0!important;border-top:1px solid rgba(239,232,221,.16)}
+.serviceGrid article{border-right:1px solid rgba(239,232,221,.16)}
+.serviceGrid article:last-child{border-right:0}
+@media(max-width:800px){.serviceGrid article{border-right:0;border-bottom:1px solid rgba(239,232,221,.16)}}
+html[dir="rtl"] .serviceGrid article{border-right:0;border-left:1px solid rgba(239,232,221,.16)}
+html[dir="rtl"] .serviceGrid article:last-child{border-left:0}
+
+/* Étapes de mission */
+.missionStep small{color:var(--terracotta-light)!important}
+.missionStep p{color:#c9b9a8!important}
+.missionMosaic figcaption{background:linear-gradient(to top,rgba(34,27,22,.75),transparent)!important}
