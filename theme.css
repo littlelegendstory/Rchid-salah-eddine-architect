@@ -40,24 +40,39 @@ body{background:var(--plaster);color:var(--ink);-webkit-font-smoothing:antialias
 .topbar{background:linear-gradient(to bottom,rgba(34,27,22,.62),rgba(34,27,22,0))!important;border-bottom:1px solid rgba(239,232,221,.14)}
 nav a{letter-spacing:.06em}
 
-/* ---------- Héros : photographie d'un projet réel ---------- */
+/* ---------- Héros : tracé régulateur (compas, équerre, π, φ) ---------- */
 .hero.heroDraft.heroKasbah{background:var(--earth-2)!important}
 .hero.heroKasbah .heroDrawing{display:none!important}
-.hero.heroKasbah .heroImage{display:block}
+.heroSymbol{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.heroSymbol .hsPi{font-family:var(--serif);font-size:150px;font-weight:400}
+.heroSymbol .hsLbl{font-family:var(--sans);font-size:12px;letter-spacing:.16em}
+.heroSymbol .hsDraw{stroke-dasharray:1;stroke-dashoffset:1;animation:hsDraw 2.6s .5s cubic-bezier(.6,.1,.3,1) forwards}
+.heroSymbol .hsFade{opacity:0;animation:hsFade 1.4s .1s ease forwards}
+.heroSymbol .hsLate{animation-delay:1.6s}
+.heroSymbol .hsDraw.hsLate{animation-delay:2.2s;animation-duration:2s}
+.heroSymbol .hsCompass{transform-origin:1120px 470px;animation:hsSwing 2.6s .5s cubic-bezier(.6,.1,.3,1) both}
+@keyframes hsDraw{to{stroke-dashoffset:0}}
+@keyframes hsFade{to{opacity:1}}
+@keyframes hsSwing{from{transform:rotate(-360deg)}to{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){
+  .heroSymbol .hsDraw,.heroSymbol .hsFade,.heroSymbol .hsCompass{animation:none;opacity:1;stroke-dashoffset:0;transform:none}
+}
 .hero.heroKasbah .heroOverlay{
-  background:linear-gradient(90deg,rgba(34,27,22,.78) 0%,rgba(34,27,22,.5) 40%,rgba(34,27,22,.05) 72%),linear-gradient(to top,rgba(34,27,22,.55),transparent 40%)!important
+  background:linear-gradient(90deg,rgba(34,27,22,.92) 0%,rgba(34,27,22,.7) 36%,rgba(34,27,22,0) 60%)!important
 }
+html[dir="rtl"] .heroSymbol{transform:scaleX(-1)}
+html[dir="rtl"] .heroSymbol .hsLbl{display:none}
 html[dir="rtl"] .hero.heroKasbah .heroOverlay{
-  background:linear-gradient(270deg,rgba(34,27,22,.78) 0%,rgba(34,27,22,.5) 40%,rgba(34,27,22,.05) 72%),linear-gradient(to top,rgba(34,27,22,.55),transparent 40%)!important
+  background:linear-gradient(270deg,rgba(34,27,22,.92) 0%,rgba(34,27,22,.7) 36%,rgba(34,27,22,0) 60%)!important
 }
-/* Coupe oblique au bas du héros : l'ombre portée */
+/* Coupe oblique au bas du héros */
 .hero.heroKasbah{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 7vw))}
 .hero.heroKasbah .heroContent{padding-bottom:4vw}
 .hero.heroKasbah .heroCaption{bottom:calc(28px + 1vw)}
 .hero .eyebrow{color:var(--terracotta-light)!important}
 @media(max-width:800px){
   .hero.heroKasbah{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 10vw))}
-  .hero.heroKasbah .heroOverlay{background:linear-gradient(to top,rgba(34,27,22,.88) 0%,rgba(34,27,22,.55) 55%,rgba(34,27,22,.2) 100%)!important}
+  .hero.heroKasbah .heroOverlay{background:linear-gradient(to top,rgba(34,27,22,.95) 0%,rgba(34,27,22,.7) 50%,rgba(34,27,22,.15) 100%)!important}
   .hero.heroKasbah .heroCaption{display:none}
 }
 
